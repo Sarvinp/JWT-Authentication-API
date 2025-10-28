@@ -1,0 +1,26 @@
+{
+  "name": "jwt-auth-project",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "node test/test-sqlite.js",
+    "test-sqlite": "node test/test-sqlite.js",
+    "populate": "node test/populate-data.js",
+    "db-info": "node -e \"require('node-fetch')('http://localhost:3000/db/info').then(r => r.json()).then(d => console.log(JSON.stringify(d, null, 2))).catch(console.error)\"",
+    "db-users": "node -e \"require('node-fetch')('http://localhost:3000/db/users').then(r => r.json()).then(d => console.log(JSON.stringify(d, null, 2))).catch(console.error)\"",
+    "db-stats": "node -e \"require('node-fetch')('http://localhost:3000/db/stats').then(r => r.json()).then(d => console.log(JSON.stringify(d, null, 2))).catch(console.error)\""
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.0",
+    "bcryptjs": "^2.4.3",
+    "sqlite3": "^5.1.6",
+    "sequelize": "^6.33.0",
+    "node-fetch": "^2.6.7"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  },
+  "db-view": "node view-database.js"
+}
